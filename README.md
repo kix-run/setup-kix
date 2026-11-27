@@ -39,3 +39,7 @@ full.
   fails with an error that names it.
 
 Runs on `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
