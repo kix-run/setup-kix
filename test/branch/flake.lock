@@ -1,0 +1,27 @@
+{
+  "nodes": {
+    "kix": {
+      "locked": {
+        "lastModified": 1795000000,
+        "narHash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "owner": "kix-run",
+        "repo": "kix",
+        "rev": "0000000000000000000000000000000000000000",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kix-run",
+        "ref": "main",
+        "repo": "kix",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "kix": "kix"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

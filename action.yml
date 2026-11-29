@@ -1,5 +1,5 @@
 name: Set up Kix
-description: Install the Kix CLI a project names in kix.toml, checked against its signed release, and put it on PATH.
+description: Install the version of Kix a project's flake.lock pins, checked against its signed release, and put it on PATH.
 author: kix-run
 branding:
   icon: package
@@ -9,14 +9,14 @@ inputs:
   version:
     description: >-
       The Kix to install: an exact version such as 0.8.3 or 0.9.0-rc.1, or a
-      minor such as 0.8 for its newest release. Leave empty to use the `kix`
-      setting in kix.toml.
+      minor such as 0.8 for its newest release. Leave empty to use the
+      release tag that flake.lock pins for the flake input `kix`.
     required: false
     default: ""
-  kix-toml:
-    description: The kix.toml to read when version is empty.
+  flake-lock:
+    description: The flake.lock to read when version is empty.
     required: false
-    default: kix.toml
+    default: flake.lock
 
 outputs:
   version:
@@ -30,6 +30,6 @@ runs:
       shell: sh
       env:
         KIX_VERSION: ${{ inputs.version }}
-        KIX_TOML: ${{ inputs.kix-toml }}
+        KIX_FLAKE_LOCK: ${{ inputs.flake-lock }}
         KIX_HOME: ${{ runner.temp }}/kix
       run: '"$GITHUB_ACTION_PATH/setup-kix.sh"'
