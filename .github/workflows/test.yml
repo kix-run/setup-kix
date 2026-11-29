@@ -13,14 +13,25 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: From kix.toml
-        id: toml
+      - name: From flake.lock
+        id: lock
         uses: ./
         with:
-          kix-toml: test/kix.toml
+          flake-lock: test/release/flake.lock
       - name: Check
         shell: sh
         run: |
-          test "${{ steps.toml.outputs.version }}" = 0.8.0-rc.1
-          kix --version | grep -qx 'kix 0.8.0-rc.1'
+          test "${{ steps.lock.outputs.version }}" = 0.9.2
+          kix --version | grep -qx 'kix 0.9.2'
           test "$KIX_AUTO_INSTALL" = 0
+          test "$XDG_DATA_HOME" = "$RUNNER_TEMP/kix/share"
+          test -x "$XDG_DATA_HOME/kix/0.9.2/bin/kix"
+      - name: A kix input on a branch names no version
+        id: branch
+        continue-on-error: true
+        uses: ./
+        with:
+          flake-lock: test/branch/flake.lock
+      - name: Check the branch was refused
+        shell: sh
+        run: test "${{ steps.branch.outcome }}" = failure
